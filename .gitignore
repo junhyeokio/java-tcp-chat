@@ -1,0 +1,9 @@
+out/
+*.class
+server_info.dat
+user_info.dat
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

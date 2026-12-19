@@ -2,7 +2,7 @@
 
 여러 사용자가 한 채팅방에 접속해 대화하거나 특정 사용자에게만 메시지를 보낼 수 있는 Java 소켓 프로젝트입니다. 클라이언트 화면은 Swing으로 구현했습니다.
 
-[서버](ChatServer.java) · [클라이언트](ChatClient.java) · [사용자 관리](UserManager.java) · [사용자 정보 구조](User.java)
+[서버](src/chat/ChatServer.java) · [클라이언트](src/chat/ChatClient.java) · [사용자 관리](src/chat/UserManager.java) · [사용자 정보 구조](src/chat/User.java)
 
 ## 메시지가 전달되는 방식
 
@@ -20,26 +20,24 @@
 JDK 21과 그래픽 화면을 사용할 수 있는 환경을 기준으로 합니다. PowerShell에서 아래 명령으로 컴파일합니다.
 
 ```powershell
-git clone https://github.com/junhyeokio/chat_and_whisper.git
-cd chat_and_whisper
-javac -encoding UTF-8 -d out ChatClient.java ChatServer.java User.java UserManager.java
+git clone https://github.com/junhyeokio/java-tcp-chat.git
+cd java-tcp-chat
+javac -encoding UTF-8 -d out src/chat/ChatClient.java src/chat/ChatServer.java src/chat/User.java src/chat/UserManager.java
 ```
 
-**서버**는 새 임시 폴더에서 시작합니다. 이 폴더에 테스트용 회원 정보가 저장됩니다.
+**서버**는 컴파일한 터미널에서 시작합니다. 서버를 실행한 폴더에 실습용 계정 정보가 저장됩니다.
 
 ```powershell
-$classes = (Resolve-Path .\out).Path
-$runDir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
-Set-Location $runDir.FullName
-java -cp $classes chat.ChatServer
+java -cp out chat.ChatServer
 ```
 
-**클라이언트**는 저장소 루트에서 새 터미널을 열어 실행합니다. 아래 명령은 `out`에서 클라이언트를 시작합니다. 실행 폴더에 별도 접속 설정이 없으면 `localhost:9999`에 연결합니다.
+**클라이언트**는 저장소 루트에 새 터미널을 열어 실행합니다. 접속 설정이 없으면 `localhost:9999`에 연결합니다.
 
 ```powershell
-Set-Location .\out
-java -cp . chat.ChatClient
+java -cp out chat.ChatClient
 ```
+
+다른 주소를 사용하려면 [접속 설정 예시](config/server.example.txt)를 저장소 루트에 `server_info.dat`로 복사한 뒤 첫 줄에 서버 주소, 둘째 줄에 포트를 입력합니다.
 
 ## 세 명으로 확인하는 방법
 
